@@ -7814,7 +7814,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>「<code>library(***)</code>」を実行した時、Rのコンソールでは以下のように正常に読み込まれるのに対して、</p>
-<p><img alt="Error_occurred_in_library_function_000.jpg" src="Error_occurred_in_library_function_00.jpg"/></p>
+<p><img alt="Error_occurred_in_library_function_00.jpg" src="Error_occurred_in_library_function_00.jpg"/></p>
 <p>The jupyter notebook（以下Notebook）ではエラーになる場合があります。</p>
 </div>
 </div>
@@ -7971,7 +7971,7 @@ Traceback:
 <li>無い場合は、以下を参考に新規に作成してください。</li>
 <li>有る場合は、以下を追記してください。</li>
 </ol>
-<p>「<code>.Renviron</code>」（<code>*.*.*</code>にはバージョン名を入れてください。本例においては、<code>3.4.1</code>）</p>
+<p>「<code>.Renviron</code>」（<code>*.*.*</code>にはバージョン名を入れてください。本例においては、<code>4.6.2</code>）</p>
 <hr/>
 <pre><code>R_LIBS_USER = "C:\Program Files\R\R-*.*.*\library"
 </code></pre>
@@ -7984,6 +7984,7 @@ Traceback:
 <li><em><strong>インストールする際は、Rを管理者権限で起動すること</strong></em></li>
 <li><em><strong>異なるバージョンのRに対しては、「<code>.Renviron</code>」を変更すること</strong></em></li>
 </ul>
+<p>※ 現在の標準的な運用では、パッケージはユーザーライブラリにインストールし、認識されているかを<code>.libPaths()</code>で確認します。上記は私の環境（WinPython）での対処法ですので、通常のR環境の方は、まず<code>.libPaths()</code>の確認をおすすめします。</p>
 </div>
 </div>
 </div>

@@ -7887,6 +7887,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>まず、「<a href="https://cran.r-project.org/bin/windows/Rtools/">Rtools</a>」をインストールして下さい。</p>
+<p>R 4.5／4.6をお使いの場合は「Rtools45」が必要です。Rのバージョンに合わないRtoolsではコンパイルできませんので、対応するバージョンを選んでください。</p>
 <p>その後、管理者権限でRを起動し、以下を実行してください。※1</p>
 <hr/>
 <pre><code>install.packages("Rcpp")
@@ -7902,6 +7903,13 @@ install.packages("RcppEigen")
 <li>Rcpp 1.1.1</li>
 <li>RcppArmadillo 15.2.3.1</li>
 <li>RcppEigen 0.3.4.0.2</li>
+</ul>
+<p>その後、2026年12月6日に以下の環境でも動作することを確認しました。</p>
+<ul>
+<li>R version 4.6.2</li>
+<li>Rcpp 1.1.2</li>
+<li>RcppArmadillo 15.8.0.1</li>
+<li>RcppEigen 0.5.0.1.1</li>
 </ul>
 </div>
 </div>
@@ -8224,7 +8232,7 @@ The following objects are masked from 'package:RcppArmadillo':
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
 <p>※1<br/>
-「Jupyter Notebook」で利用するのであれば、「<a href="https://nbviewer.jupyter.org/github/waku-take-a/JupyterTips/blob/master/Error_occurred_in_library_function.ipynb">パッケージを読み込めないエラーについて</a>」の「パッケージのインストール先を変更する」を行ってください。</p>
+「Jupyter Notebook」で利用するのであれば、「<a href="https://nbviewer.org/github/waku-take-a/JupyterTips/blob/master/Error_occurred_in_library_function.ipynb">パッケージを読み込めないエラーについて</a>」の「パッケージのインストール先を変更する」を行ってください。</p>
 </div>
 </div>
 </div>
