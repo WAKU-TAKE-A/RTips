@@ -7852,7 +7852,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読込み</span>
+<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読み込み</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">Rcpp</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">RcppArmadillo</span><span class="p">)</span>
 
@@ -7871,13 +7871,13 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '1.1.1'</pre>
+<pre>[1] '1.1.2'</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '15.2.3.1'</pre>
+<pre>[1] '15.8.0.1'</pre>
 </div>
 </div>
 </div>
@@ -7927,7 +7927,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Eigenにはソート関数が無いようなので、std::sort()を使います。</p>
-<p><a href="http://qiita.com/Nasupl_r/items/35a903a4a69932c26c83">std::vectorをインデックスをそのままにラムダ式でsortする</a>を参考にしました。</p>
+<p><a href="https://qiita.com/Nasupl_r/items/35a903a4a69932c26c83">std::vectorをインデックスをそのままにラムダ式でsortする</a>を参考にしました。</p>
 </div>
 </div>
 </div>
@@ -7939,7 +7939,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読込み</span>
+<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読み込み</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">Rcpp</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">RcppEigen</span><span class="p">)</span>
 
@@ -7971,13 +7971,13 @@ The following objects are masked from 'package:RcppArmadillo':
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '1.1.1'</pre>
+<pre>[1] '1.1.2'</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '0.3.4.0.2'</pre>
+<pre>[1] '0.5.0.1.1'</pre>
 </div>
 </div>
 </div>
@@ -8003,7 +8003,7 @@ The following objects are masked from 'package:RcppArmadillo':
 <span class="s">    std::sort(</span>
 <span class="s">        index.data(),</span>
 <span class="s">        index.data() + num,</span>
-<span class="s">        [&amp;src](double x, double y) -&gt; bool { return src[x] &lt; src[y]; }</span>
+<span class="s">        [&amp;src](int x, int y) -&gt; bool { return src[x] &lt; src[y]; }</span>
 <span class="s">    );</span>
 
 <span class="s">    return index.array() + 1; //Rのインデックスは1スタートなので、1追加</span>
@@ -8201,7 +8201,7 @@ The following objects are masked from 'package:RcppArmadillo':
 <div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-r"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="s">"index_sort()の結果チェック"</span><span class="p">)</span>
+<div class="highlight hl-r"><pre><span></span><span class="nf">print</span><span class="p">(</span><span class="s">"sort_index()の結果チェック"</span><span class="p">)</span>
 <span class="nf">all</span><span class="p">(</span><span class="n">dst_r</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">dst_arma</span><span class="p">)</span>
 <span class="nf">print</span><span class="p">(</span><span class="s">"std::sort()の結果チェック"</span><span class="p">)</span>
 <span class="nf">all</span><span class="p">(</span><span class="n">dst_r</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">dst_eigen</span><span class="p">)</span>
@@ -8217,7 +8217,7 @@ The following objects are masked from 'package:RcppArmadillo':
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] "index_sort()の結果チェック"
+<pre>[1] "sort_index()の結果チェック"
 </pre>
 </div>
 </div>
@@ -8255,7 +8255,7 @@ TRUE
 <li>「Armadillo」の<code>sort_index()</code></li>
 <li>「Eigen」については、<code>std::sort()</code></li>
 </ol>
-<p>「Armadillo」や「Eigen」については、この結果でライブラリの性能についての良し悪しは言えないと思います。「Eigen」にいたっては、<code>std::sort()</code>を使っていますし。</p>
+<p>「Armadillo」や「Eigen」については、この結果でライブラリの性能についての良し悪しは言えないと思います。「Eigen」にいたっては、<code>std::sort()</code>を使っていますし（なお、<code>std::sort()</code>は不安定ソートのため、同値が多いデータでは安定ソートの<code>order()</code>と順序が一致しない場合があります）。</p>
 <p>ただし、以下のことは言えると思っています。</p>
 <ul>
 <li>「オリジナルのR」の標準の関数は結構速い</li>
@@ -8276,7 +8276,7 @@ TRUE
 <a href="https://waku-take-a.github.io/R.html">↑Rの記事Topへ</a></p>
 <p>※<br/>
 上記のipynbファイル等は、<a href="https://github.com/WAKU-TAKE-A/RTips">こちらに</a>あります。<br/>
-解凍後、<code>The jupyter notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
+ダウンロード（ZIPの場合は解凍）後、<code>Jupyter Notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
 <p>&lt;(_ _)&gt;</p>
 </div>
 </div>

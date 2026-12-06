@@ -7815,7 +7815,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>「<code>library(***)</code>」を実行した時、Rのコンソールでは以下のように正常に読み込まれるのに対して、</p>
 <p><img alt="Error_occurred_in_library_function_00.jpg" src="Error_occurred_in_library_function_00.jpg"/></p>
-<p>The jupyter notebook（以下Notebook）ではエラーになる場合があります。</p>
+<p>Jupyter Notebook（以下Notebook）ではエラーになる場合があります。</p>
 </div>
 </div>
 </div>
@@ -7860,14 +7860,14 @@ Traceback:
 <p>私の環境においては、パッケージのインストールされているフォルダが見えていないために発生しているようです。</p>
 <p>通常インストール先は、</p>
 <ol>
-<li><code>C:\Program Files\R\R-*.*.*\library</code>（<code>Windows10, 64bit</code>の場合）</li>
+<li><code>C:\Program Files\R\R-*.*.*\library</code>（<code>Windows 10/11, 64bit</code>の場合）</li>
 <li><code>C:\Users\ユーザー名\AppData\Local\R\win-library\*.*</code></li>
 </ol>
 <p>（R 4.2以降のデフォルトです。R 4.1以前は <code>Documents\R\win-library\*.*</code> でした）</p>
 <p>のどちらかだと思います。</p>
 <p>2は、<code>Sys.getenv("R_LIBS_USER")</code>で確認することができます。私の環境のRのコンソールにおいては、</p>
 <p><img alt="Error_occurred_in_library_function_01.jpg" src="Error_occurred_in_library_function_01.jpg"/></p>
-<p>これに対して、Notebookでは、以下のようになりました。</p>
+<p>これに対して、Notebookでは、以下のようになりました。（※以下は執筆当時の環境 R 3.4 での出力例です）</p>
 </div>
 </div>
 </div>
@@ -7941,7 +7941,7 @@ Traceback:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><code>win-library</code>（ユーザーライブラリ）にあるモジュールは、Notebookで認識できないようです。</p>
+<p><code>win-library</code>（ユーザーライブラリ）にあるパッケージは、Notebookで認識できないようです。</p>
 <p>Notebookの環境変数をRと同様にすれば良いかと思いましたが、<code>Sys.setenv()</code>で、<code>"R_USER"</code>や<code>"R_LIBS_USER"</code>を変更してもうまくいきませんでした。</p>
 <p>私は、以下のように対処しました。</p>
 </div>
@@ -7973,7 +7973,7 @@ Traceback:
 </ol>
 <p>「<code>.Renviron</code>」（<code>*.*.*</code>にはバージョン名を入れてください。本例においては、<code>4.6.2</code>）</p>
 <hr/>
-<pre><code>R_LIBS_USER = "C:\Program Files\R\R-*.*.*\library"
+<pre><code>R_LIBS_USER = "C:/Program Files/R/R-*.*.*/library"
 </code></pre>
 <hr/>
 <p>うまくいけば、以下のようになります。</p>
@@ -8026,7 +8026,7 @@ Traceback:
 <a href="https://waku-take-a.github.io/R.html">↑Rの記事Topへ</a></p>
 <p>※<br/>
 上記のipynbファイル等は、<a href="https://github.com/WAKU-TAKE-A/RTips">こちらに</a>あります。<br/>
-解凍後、<code>The jupyter notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
+ダウンロード（ZIPの場合は解凍）後、<code>Jupyter Notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
 <p>&lt;(_ _)&gt;</p>
 </div>
 </div>

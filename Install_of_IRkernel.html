@@ -7807,7 +7807,7 @@ a.anchor-link {
 <p>ちなみに私の使用しているWinPythonとRは、以下の通りです。</p>
 <ul>
 <li>WinPython-64bit-3.10.11</li>
-<li>R-4.5.2</li>
+<li>R-4.6.2</li>
 </ul>
 <p>※ WinPythonの3.10系はLegacy（サポート終了）となっており、Python 3.10も2026年10月にサポート終了（EOL）しました。新しく環境を作る場合は、現行のWinPython／Pythonの利用をおすすめします。
 ※ なお、UbuntuではIRkernelのパッケージ（r-cran-irkernel）があり、2026年12月6日にR 4.6.2＋IRkernel 1.3.2の環境で動作することを確認しました。</p>
@@ -7860,6 +7860,7 @@ cd/D "%WINPYWORKDIR%"
 <hr/>
 <p>この3つのファイルを、「WinPythonのフォルダ\scripts」にコピーしてください。「WinPythonのフォルダ\python-<em>.</em>.*.amd64\Scripts」ではありませんので注意してください。</p>
 <p>そして、「WinPythonのフォルダ\scripts」のパスを通してください。（重要！）</p>
+<p>※ 現行のWinPython（3.12等）では <code>jupyter.exe</code> ではなく <code>jupyter-notebook.exe</code> や <code>WINPYWORKDIR1</code> を用いる構成に変わっており、<code>dot</code> / <code>slim</code> 版には <code>jupyter</code> が同梱されない場合があります。また、通常のPython／pip環境では <code>.bat</code> ファイルの作成は不要で、以下の <code>IRkernel::installspec()</code> のみで登録できます。</p>
 <p>最後に以下の手順を行ってください。</p>
 <ul>
 <li>「cmd.exe（コマンド プロンプト）」を管理者権限で起動してください</li>
@@ -7877,7 +7878,7 @@ cd/D "%WINPYWORKDIR%"
 
 </code></pre>
 <hr/>
-<p>Notebookを再起動すると、新規にRでファイルを作成することが可能になります</p>
+<p>Notebookを再起動すると、新規にRでファイルを作成することが可能になります。</p>
 <p><img alt="menu_new_R.jpg" src="menu_new_R.jpg"/></p>
 </div>
 </div>
@@ -8041,7 +8042,7 @@ YOUgWDkIVg6ClYNg5fwDyD2coxmMLYoAAAAASUVORK5CYII="/>
 <p>※<br/>
 本ipynbファイルをIRkernelをインストールする前に開くと以下のようなダイアログが表示されます。<br/>
 <img alt="kernel_not_found.jpg" src="kernel_not_found.jpg"/><br/>
-「Continue Without Kernel」を押し、「試してみます」まで実行してみてください。<br/>
+「Continue Without Kernel」を押して本文を読み、「試してみます」の手前までの手順を行ってください（カーネル未導入の状態ではコードセル自体は実行できません）。<br/>
 IRkernelインストール後、Notebookを再起動すれば上のダイアログは表示されなくなります。</p>
 </div>
 </div>
@@ -8058,7 +8059,7 @@ IRkernelインストール後、Notebookを再起動すれば上のダイアロ�
 <a href="https://waku-take-a.github.io/R.html">↑Rの記事Topへ</a></p>
 <p>※<br/>
 上記のipynbファイル等は、<a href="https://github.com/WAKU-TAKE-A/RTips">こちらに</a>あります。<br/>
-解凍後、<code>The jupyter notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
+ダウンロード（ZIPの場合は解凍）後、<code>Jupyter Notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
 <p>&lt;(_ _)&gt;</p>
 </div>
 </div>

@@ -7895,7 +7895,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読込み</span>
+<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読み込み</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">Rcpp</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">RcppArmadillo</span><span class="p">)</span>
 
@@ -7914,13 +7914,13 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '1.1.1'</pre>
+<pre>[1] '1.1.2'</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '15.2.3.1'</pre>
+<pre>[1] '15.8.0.1'</pre>
 </div>
 </div>
 </div>
@@ -7978,7 +7978,7 @@ a.anchor-link {
 <div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読込み</span>
+<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読み込み</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">Rcpp</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">RcppEigen</span><span class="p">)</span>
 
@@ -8010,13 +8010,13 @@ The following objects are masked from 'package:RcppArmadillo':
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '1.1.1'</pre>
+<pre>[1] '1.1.2'</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '0.3.4.0.2'</pre>
+<pre>[1] '0.5.0.1.1'</pre>
 </div>
 </div>
 </div>
@@ -8292,7 +8292,7 @@ TRUE
 <li>「RcppArmadillo」 ≒ 「RcppEigen」</li>
 <li>「オリジナルのR」</li>
 </ol>
-<p>forループを多用するコードになる場合は積極的に、「RcppArmadillo」や「RcppEigen」を使うべきだと思いました。</p>
+<p>forループを多用するコードになる場合は積極的に、「RcppArmadillo」や「RcppEigen」を使うべきだと思いました。（なお、ArmadilloもEigenもRと同じ列優先格納のため、実運用では列ループを外側 <code>for(c) for(r)</code> にするとキャッシュ効率がさらに向上します）</p>
 <p>「RcppArmadillo」と「RcppEigen」のどちらを利用するかは、悩みどころです。</p>
 </div>
 </div>
@@ -8309,7 +8309,7 @@ TRUE
 <a href="https://waku-take-a.github.io/R.html">↑Rの記事Topへ</a></p>
 <p>※<br/>
 上記のipynbファイル等は、<a href="https://github.com/WAKU-TAKE-A/RTips">こちらに</a>あります。<br/>
-解凍後、<code>The jupyter notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
+ダウンロード（ZIPの場合は解凍）後、<code>Jupyter Notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
 <p>&lt;(_ _)&gt;</p>
 </div>
 </div>

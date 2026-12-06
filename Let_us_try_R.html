@@ -7957,9 +7957,9 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-r"><pre><span></span><span class="c1"># クリップボードから読み込むユーザー定義関数</span>
-<span class="n">read.cl</span><span class="o">&lt;-</span><span class="kr">function</span><span class="p">(</span><span class="n">header</span><span class="o">=</span><span class="bp">T</span><span class="p">)</span>
+<span class="n">read.cl</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">header</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">        </span><span class="nf">read.delim</span><span class="p">(</span><span class="s">"clipboard"</span><span class="p">,</span><span class="n">header</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">read.delim</span><span class="p">(</span><span class="s">"clipboard"</span><span class="p">,</span><span class="w"> </span><span class="n">header</span><span class="o">=</span><span class="n">header</span><span class="p">)</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -7975,9 +7975,9 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-r"><pre><span></span><span class="c1"># クリップボードに書き込むユーザー定義関数</span>
-<span class="n">write.cl</span><span class="o">&lt;-</span><span class="kr">function</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="kc">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">header</span><span class="o">=</span><span class="bp">T</span><span class="p">)</span>
+<span class="n">write.cl</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">obj</span><span class="o">=</span><span class="kc">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">header</span><span class="o">=</span><span class="kc">TRUE</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">      </span><span class="nf">write.table</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="s">"clipboard"</span><span class="p">,</span><span class="w"> </span><span class="n">col.names</span><span class="o">=</span><span class="n">header</span><span class="p">,</span><span class="w"> </span><span class="n">row.names</span><span class="o">=</span><span class="bp">F</span><span class="p">,</span><span class="w"> </span><span class="n">quote</span><span class="o">=</span><span class="bp">F</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">"\t"</span><span class="p">)</span>
+<span class="w">    </span><span class="nf">write.table</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="w"> </span><span class="s">"clipboard"</span><span class="p">,</span><span class="w"> </span><span class="n">col.names</span><span class="o">=</span><span class="n">header</span><span class="p">,</span><span class="w"> </span><span class="n">row.names</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">quote</span><span class="o">=</span><span class="kc">FALSE</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="o">=</span><span class="s">"\t"</span><span class="p">)</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -7991,7 +7991,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>これら2つの関数は、Rのオブジェクトの内容をクリップボードにコピーしたり、クリップボードからRにペーストする関数です。</p>
+<p>これら2つの関数は、Rのオブジェクトの内容をクリップボードにコピーしたり、クリップボードからRにペーストする関数です（※1）。</p>
 <p>以降、クリップボード経由でデータのやり取りをしようというわけです。</p>
 <p>※ <code>"clipboard"</code> コネクションはWindowsでのみ利用できます。</p>
 </div>
@@ -8060,7 +8060,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Microsoft ExcelやLibreOffice Calcなどがあれば、起動してください。右クリックで「貼り付け」してみてください。<br/>
-オブジェクトaの内容をExcelなどに貼り付けることができたのではないでしょうか？</p>
+オブジェクトaの内容をExcelなどに貼り付けることができたのではないでしょうか？（デフォルトでは1行目に列名 <code>x</code> が付きます。値だけ貼りたい場合は <code>write.cl(a, header=FALSE)</code> を使います）</p>
 <p><a href="Let_us_try_R_data01.csv">こちら</a>のCSVファイルをダウンロードしてExcelなどで開いてください。<br/>
 A1～C10までを選択して、右クリックで「コピー」して下さい。</p>
 <p>以下のセルを実行してください。</p>
@@ -8644,7 +8644,7 @@ dTuqMUB6F1oAAAAASUVORK5CYII="/>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>ヒストグラムも書けます。Excelにはないですね。</p>
+<p>ヒストグラムも簡単に書けます。（Excelでも2016以降で標準グラフとして追加されましたが、Rなら1行で描画できます）</p>
 <p>さらに、こんなのはどうでしょう？</p>
 </div>
 </div>
@@ -8691,7 +8691,7 @@ dTuqMUB6F1oAAAAASUVORK5CYII="/>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>subset(データ, 条件)はデータからある条件の数値だけ抽出する関数です。<br/>
+<p>subset(データ, 条件)はデータからある条件を満たす行を抽出する関数です。<br/>
 列Xの中で3～6のものだけ抽出しました。</p>
 <p>さらにこうすると、</p>
 </div>
@@ -8808,12 +8808,12 @@ A1Vo9fgAAAAASUVORK5CYII="/>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="%E3%81%A9%E3%81%86%E3%81%A7%E3%81%99%EF%BC%9F">どうです？<a class="anchor-link" href="#%E3%81%A9%E3%81%86%E3%81%A7%E3%81%99%EF%BC%9F">¶</a></h1><p>エクセルよりデータが良く見えてきませんか？<br/>
-Rは、統計解析だけではなくデータマイニング（データの可視化）という分野にも良くでてきます。</p>
+Rは、統計解析だけではなくデータマイニングやデータの可視化という分野にもよく出てきます。</p>
 <p>パッケージを追加することで、3Dグラフの描画、クラスタ分析、画像の読み込み、データベース連携などにも対応できます。<br/>
-処理速度もスクリプト言語にしては早いのではないでしょうか。</p>
-<h1 id="%E3%81%A1%E3%81%AA%E3%81%BF%E3%81%AB">ちなみに<a class="anchor-link" href="#%E3%81%A1%E3%81%AA%E3%81%BF%E3%81%AB">¶</a></h1><p>本ページは、IRkernel が組み込まれた The jupyter notebook を使って作成しました。</p>
-<p>ipynbファイルは、<a href="https://github.com/WAKU-TAKE-A/RTips">こちら</a>のLet_us_try_R.ipynbです。ダウンロードして、IRkernel が組み込まれた The jupyter notebook にアップロードすれば、実行も編集もできます。</p>
-<p>IRkernelの組み込み方は、<a href="https://nbviewer.org/github/waku-take-a/JupyterTips/blob/master/Install_of_IRkernel.ipynb">こちら</a>を参照してください。</p>
+処理速度もスクリプト言語にしては速いのではないでしょうか。</p>
+<h1 id="%E3%81%A1%E3%81%AA%E3%81%BF%E3%81%AB">ちなみに<a class="anchor-link" href="#%E3%81%A1%E3%81%AA%E3%81%BF%E3%81%AB">¶</a></h1><p>本ページは、IRkernel が組み込まれた Jupyter Notebook を使って作成しました。</p>
+<p>ipynbファイルは、<a href="https://github.com/WAKU-TAKE-A/RTips">こちら</a>のLet_us_try_R.ipynbです。ダウンロードして、IRkernel が組み込まれた Jupyter Notebook にアップロードすれば、実行も編集もできます。</p>
+<p>IRkernelの組み込み方は、<a href="https://nbviewer.org/github/waku-take-a/RTips/blob/master/Install_of_IRkernel.ipynb">こちら</a>を参照してください。</p>
 <hr/>
 <p>※1<br/>
 write.clやread.clは、タブ区切りのデータのやり取りを行うことができます。
@@ -8826,7 +8826,7 @@ write.cl(b,header=FALSE)とすればオブジェクトbをヘッダーなしで�
 <a href="https://waku-take-a.github.io/R.html">↑Rの記事Topへ</a></p>
 <p>※<br/>
 上記のipynbファイル等は、<a href="https://github.com/WAKU-TAKE-A/RTips">こちらに</a>あります。<br/>
-解凍後、<code>The jupyter notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
+ダウンロード（ZIPの場合は解凍）後、<code>Jupyter Notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
 <p>&lt;(_ _)&gt;</p>
 </div>
 </div>

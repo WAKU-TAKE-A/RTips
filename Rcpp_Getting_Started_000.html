@@ -7886,7 +7886,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>まず、「<a href="https://cran.r-project.org/bin/windows/Rtools/">Rtools</a>」をインストールして下さい。</p>
+<p>まず、「<a href="https://cran.r-project.org/bin/windows/Rtools/">Rtools</a>」をインストールしてください。</p>
 <p>R 4.5／4.6をお使いの場合は「Rtools45」が必要です。Rのバージョンに合わないRtoolsではコンパイルできませんので、対応するバージョンを選んでください。</p>
 <p>その後、管理者権限でRを起動し、以下を実行してください。※1</p>
 <hr/>
@@ -7933,7 +7933,7 @@ install.packages("RcppEigen")
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読込み</span>
+<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読み込み</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">Rcpp</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">RcppArmadillo</span><span class="p">)</span>
 
@@ -7952,13 +7952,13 @@ install.packages("RcppEigen")
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '1.1.1'</pre>
+<pre>[1] '1.1.2'</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '15.2.3.1'</pre>
+<pre>[1] '15.8.0.1'</pre>
 </div>
 </div>
 </div>
@@ -8070,7 +8070,7 @@ install.packages("RcppEigen")
 <div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読込み</span>
+<div class="highlight hl-r"><pre><span></span><span class="c1"># パッケージの読み込み</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">Rcpp</span><span class="p">)</span>
 <span class="nf">library</span><span class="p">(</span><span class="n">RcppEigen</span><span class="p">)</span>
 
@@ -8102,13 +8102,13 @@ The following objects are masked from 'package:RcppArmadillo':
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '1.1.1'</pre>
+<pre>[1] '1.1.2'</pre>
 </div>
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[1] '0.3.4.0.2'</pre>
+<pre>[1] '0.5.0.1.1'</pre>
 </div>
 </div>
 </div>
@@ -8157,7 +8157,7 @@ The following objects are masked from 'package:RcppArmadillo':
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>↑ <code>depends="RcppEigen"</code>と設定していれば、<code>includes=c("#include &lt;RcppEigen.h&gt;")</code>は不要のように思いますが、私の環境では必要でした。</p>
+<p>↑ <code>depends="RcppEigen"</code>と設定していれば、<code>includes=c("#include &lt;RcppEigen.h&gt;")</code>は不要のように思いますが、私の環境では必要でした。（注：R 4.6.2＋Rcpp 1.1.2＋RcppEigen 0.5.0.1.1の環境では、includesの指定なしでもコンパイルできることを確認しています）</p>
 </div>
 </div>
 </div>
@@ -8169,7 +8169,7 @@ The following objects are masked from 'package:RcppArmadillo':
 <div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-r"><pre><span></span><span class="n">src1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="nf">as.numeric</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">12</span><span class="p">),</span><span class="w"> </span><span class="n">nrow</span><span class="o">=</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="c1">#整数ではなく浮動小数点にすること</span>
+<div class="highlight hl-r"><pre><span></span><span class="n">src1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">matrix</span><span class="p">(</span><span class="nf">as.numeric</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">12</span><span class="p">),</span><span class="w"> </span><span class="n">nrow</span><span class="o">=</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="c1"># 浮動小数点行列に変換（現行のRcppEigenでは整数行列でも暗黙変換されて動作します）</span>
 <span class="nf">print</span><span class="p">(</span><span class="n">src1</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -8232,7 +8232,7 @@ The following objects are masked from 'package:RcppArmadillo':
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
 <p>※1<br/>
-「Jupyter Notebook」で利用するのであれば、「<a href="https://nbviewer.org/github/waku-take-a/JupyterTips/blob/master/Error_occurred_in_library_function.ipynb">パッケージを読み込めないエラーについて</a>」の「パッケージのインストール先を変更する」を行ってください。</p>
+「Jupyter Notebook」で利用するのであれば、「<a href="https://nbviewer.org/github/waku-take-a/RTips/blob/master/Error_occurred_in_library_function.ipynb">パッケージを読み込めないエラーについて</a>」の「パッケージのインストール先を変更する」を行ってください。</p>
 </div>
 </div>
 </div>
@@ -8248,7 +8248,7 @@ The following objects are masked from 'package:RcppArmadillo':
 <a href="https://waku-take-a.github.io/R.html">↑Rの記事Topへ</a></p>
 <p>※<br/>
 上記のipynbファイル等は、<a href="https://github.com/WAKU-TAKE-A/RTips">こちらに</a>あります。<br/>
-解凍後、<code>The jupyter notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
+ダウンロード（ZIPの場合は解凍）後、<code>Jupyter Notebook</code>にアップロードすれば、ローカルな環境で実行することも、編集することもできます。</p>
 <p>&lt;(_ _)&gt;</p>
 </div>
 </div>
