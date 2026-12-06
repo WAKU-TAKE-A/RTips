@@ -7888,7 +7888,7 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>まず、「<a href="https://cran.r-project.org/bin/windows/Rtools/">Rtools</a>」をインストールしてください。</p>
 <p>R 4.5／4.6をお使いの場合は「Rtools45」が必要です。Rのバージョンに合わないRtoolsではコンパイルできませんので、対応するバージョンを選んでください。</p>
-<p>その後、管理者権限でRを起動し、以下を実行してください。※1</p>
+<p>その後、Rを起動し、以下を実行してください。※1</p>
 <hr/>
 <pre><code>install.packages("Rcpp")
 install.packages("RcppArmadillo")
@@ -8232,7 +8232,7 @@ The following objects are masked from 'package:RcppArmadillo':
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
 <p>※1<br/>
-「Jupyter Notebook」で利用するのであれば、「<a href="https://nbviewer.org/github/waku-take-a/RTips/blob/master/Error_occurred_in_library_function.ipynb">パッケージを読み込めないエラーについて</a>」の「パッケージのインストール先を変更する」を行ってください。</p>
+通常権限の <code>venv</code> 環境ではそのまま認識されますが、もし Jupyter Notebook からパッケージを読み込めないエラーが発生した場合は、「<a href="https://nbviewer.org/github/waku-take-a/RTips/blob/master/Error_occurred_in_library_function.ipynb">パッケージを読み込めないエラーについて</a>」の「パッケージのインストール先を変更する」を参照してください。</p>
 </div>
 </div>
 </div>

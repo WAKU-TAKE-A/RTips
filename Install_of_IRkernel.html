@@ -7803,16 +7803,16 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="IRkernel%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95">IRkernelのインストール方法<a class="anchor-link" href="#IRkernel%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95">¶</a></h1><p>GitHubの<a href="https://github.com/IRkernel/IRkernel">IRkernelのサイト</a>で正常にインストールできれば問題ありません。</p>
-<p>以下に私が行った手順を書きます。（WinPython使用）</p>
-<p>ちなみに私の使用しているWinPythonとRは、以下の通りです。</p>
+<p>以下に、Python公式版＋<code>venv</code> 環境での手順を書きます。（<a href="What_is_jupyter.ipynb">Jupyterとは</a>の手順で <code>venv</code> に Jupyter をインストール済みである前提です）</p>
+<p>動作確認環境は以下の通りです。</p>
 <ul>
-<li>WinPython-64bit-3.10.11</li>
-<li>R-4.6.2</li>
+<li>Python 3.14.10（<code>venv</code>）</li>
+<li>R 4.6.2</li>
+<li>IRkernel 1.3.2</li>
 </ul>
-<p>※ WinPythonの3.10系はLegacy（サポート終了）となっており、Python 3.10も2026年10月にサポート終了（EOL）しました。新しく環境を作る場合は、現行のWinPython／Pythonの利用をおすすめします。
-※ なお、UbuntuではIRkernelのパッケージ（r-cran-irkernel）があり、2026年12月6日にR 4.6.2＋IRkernel 1.3.2の環境で動作することを確認しました。</p>
-<h3 id="1/2)-IRkernel%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB">1/2) IRkernelのインストール<a class="anchor-link" href="#1/2)-IRkernel%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB">¶</a></h3><p>(1) Rを管理者権限で起動してください。<br/>
-(2) パッケージ ⇒ CRAN のミラーサイト ⇒ 適切なサーバーを選択します。<br/>
+<p>※ なお、UbuntuではIRkernelのパッケージ（r-cran-irkernel）があり、2026年12月6日にR 4.6.2＋IRkernel 1.3.2の環境で動作することを確認しました。</p>
+<h3 id="1/2)-IRkernel%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB">1/2) IRkernelのインストール<a class="anchor-link" href="#1/2)-IRkernel%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB">¶</a></h3><p>(1) 通常権限で R を起動してください。<br/>
+(2) パッケージ ⇒ CRAN のミラーサイト ⇒ 適切なサーバーを選択します（コマンド内で指定しても構いません）。<br/>
 (3) 以下を実行します。依存パッケージ（repr、IRdisplay等）も自動でインストールされます。</p>
 <hr/>
 <pre><code>install.packages('IRkernel')
@@ -7833,52 +7833,22 @@ a.anchor-link {
 <pre><code>install.packages("c:/tmp/IRkernel-1.3.2.tar.gz", repos = NULL, type = "source")
 </code></pre>
 <hr/>
-<h3 id="2/2)-jupyter%E3%81%8CR%E3%82%92%E8%AA%8D%E8%AD%98%E3%81%99%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%99%E3%82%8B">2/2) jupyterがRを認識するようにする<a class="anchor-link" href="#2/2)-jupyter%E3%81%8CR%E3%82%92%E8%AA%8D%E8%AD%98%E3%81%99%E3%82%8B%E3%82%88%E3%81%86%E3%81%AB%E3%81%99%E3%82%8B">¶</a></h3><p>以下の3つのbatファイルを作ってください。（リンク先からダウンロードも可能です）</p>
-<p>「<a href="jupyter.bat">jupyter.bat</a>」</p>
+<h3 id="2/2)-Jupyter%EF%BC%88venv%EF%BC%89%E3%81%ABR%E3%82%AB%E3%83%BC%E3%83%8D%E3%83%AB%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B">2/2) Jupyter（<code>venv</code>）にRカーネルを登録する<a class="anchor-link" href="#2/2)-Jupyter%EF%BC%88venv%EF%BC%89%E3%81%ABR%E3%82%AB%E3%83%BC%E3%83%8D%E3%83%AB%E3%82%92%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B">¶</a></h3><p>PowerShell を<strong>通常権限</strong>で開き、作業フォルダで <code>venv</code> を有効化したうえで R から <code>IRkernel::installspec()</code> を実行します。（※管理者権限で Jupyter や関連コマンドを実行すると、<code>AppData\Roaming\jupyter</code> の権限が管理者専用になり、後から通常権限で起動できなくなる場合があります）</p>
 <hr/>
-<pre><code>@echo off
-call "%~dp0env_for_icons.bat"
-cd/D "%WINPYWORKDIR%"
-"%WINPYDIR%\scripts\jupyter.exe" %*
+<pre><code>.\.venv\Scripts\Activate.ps1
+&amp; 'C:\Program Files\R\R-4.6.2\bin\Rscript.exe' -e "IRkernel::installspec(user = FALSE, sys_prefix = TRUE)"
 </code></pre>
 <hr/>
-<p>「<a href="ipython.bat">ipython.bat</a>」</p>
+<p><code>user = FALSE, sys_prefix = TRUE</code> を指定すると、カーネル定義が <code>.venv\share\jupyter\kernels\ir</code> に保存され、<code>venv</code> 内だけに閉じて管理できます。（PC全体でユーザー共通にしたい場合は <code>IRkernel::installspec()</code> を実行してください）</p>
+<p>正常動作すれば、以下のように登録が確認できます。</p>
 <hr/>
-<pre><code>@echo off
-call "%~dp0env_for_icons.bat"
-cd/D "%WINPYWORKDIR%"
-"%WINPYDIR%\scripts\ipython.exe" %*
+<pre><code>jupyter kernelspec list
+# Available kernels:
+#   ir         ...\.venv\share\jupyter\kernels\ir
+#   python3    ...\.venv\share\jupyter\kernels\python3
 </code></pre>
 <hr/>
-<p>「<a href="ipython3.bat">ipython3.bat</a>」</p>
-<hr/>
-<pre><code>@echo off
-call "%~dp0env_for_icons.bat"
-cd/D "%WINPYWORKDIR%"
-"%WINPYDIR%\scripts\ipython3.exe" %*
-</code></pre>
-<hr/>
-<p>この3つのファイルを、「WinPythonのフォルダ\scripts」にコピーしてください。「WinPythonのフォルダ\python-<em>.</em>.*.amd64\Scripts」ではありませんので注意してください。</p>
-<p>そして、「WinPythonのフォルダ\scripts」のパスを通してください。（重要！）</p>
-<p>※ 現行のWinPython（3.12等）では <code>jupyter.exe</code> ではなく <code>jupyter-notebook.exe</code> や <code>WINPYWORKDIR1</code> を用いる構成に変わっており、<code>dot</code> / <code>slim</code> 版には <code>jupyter</code> が同梱されない場合があります。また、通常のPython／pip環境では <code>.bat</code> ファイルの作成は不要で、以下の <code>IRkernel::installspec()</code> のみで登録できます。</p>
-<p>最後に以下の手順を行ってください。</p>
-<ul>
-<li>「cmd.exe（コマンド プロンプト）」を管理者権限で起動してください</li>
-<li>「Rのbinフォルダ\R.exe」を実行して、<em><strong>コマンド プロンプト上</strong></em>でRを起動してください</li>
-<li>以下を実行してください</li>
-</ul>
-<hr/>
-<pre><code>IRkernel::installspec()
-
-</code></pre>
-<hr/>
-<p>正常動作すれば、以下のように表示されます。</p>
-<hr/>
-<pre><code>[InstallKernelSpec] Installed kernelspec ir in C:\WinPython3\settings...(省略)
-
-</code></pre>
-<hr/>
-<p>Notebookを再起動すると、新規にRでファイルを作成することが可能になります。</p>
+<p><code>jupyter notebook</code> を起動（または再起動）すると、新規にRでファイルを作成することが可能になります。</p>
 <p><img alt="menu_new_R.jpg" src="menu_new_R.jpg"/></p>
 </div>
 </div>

@@ -7954,24 +7954,31 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>おすすめは、AnacondaやWinPythonをインストールする方法です。</p>
-<p>Notebookの公式インストールマニュアルでは、pipでのインストール（<code>pip install notebook</code>、JupyterLabの場合は<code>pip install jupyterlab</code>）が案内されていますが、私はWinPythonを使おうと思います。</p>
-<p>私は2026年1月において、WinPython-64bit-3.10.11を使っていますが（注：WinPythonの3.10系はLegacyとなっており、Python 3.10も2026年10月にサポート終了しました。新しく導入する場合は現行バージョンをおすすめします）、</p>
-<ul>
-<li>Spyder</li>
-<li>IPython</li>
-<li>The Jupyter notebook</li>
-<li>Idlex</li>
-</ul>
-<p>などが入っているだけでなく、モジュールとしても、さまざまなものが入っています。</p>
-<ul>
-<li>keras</li>
-<li>tensorflow</li>
-<li>torch</li>
-</ul>
-<p>などのディープラーニング用パッケージがデフォルトで入っているのには、驚きます。※同梱されるパッケージはWinPythonの種類（full／slim等）によって異なります。</p>
-<p>WinPythonはただ解凍して、出来上がったフォルダを所望のフォルダにコピーすれば良いだけなので、非常に気楽です。</p>
-<p>フォルダに「Jupyter Notebook.exe」があるので実行すると、ブラウザが立ち上がります。</p>
+<p>現在は、<a href="https://www.python.org/">Python公式版</a>をインストールした上で、Python標準の仮想環境機能である <code>venv</code> を使ってプロジェクトごとに環境を構築するのがおすすめです。</p>
+<p>データ分析やディープラーニング（PyTorch、TensorFlow など）では、用途ごとに必要なライブラリやバージョンの組み合わせが大きく異なるため、<code>venv</code> で環境を分けて管理するとトラブルを防げます。</p>
+<p>PowerShell での構築手順は以下の通りです。</p>
+<ol>
+<li>作業用フォルダへ移動し、仮想環境（<code>.venv</code>）を作成する</li>
+</ol>
+<pre><code>python -m venv .venv
+</code></pre>
+<ol start="2">
+<li>仮想環境を有効化する（初回のみスクリプト実行許可が必要な場合は <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> を先に1度実行）</li>
+</ol>
+<pre><code>.\.venv\Scripts\Activate.ps1
+</code></pre>
+<ol start="3">
+<li>Jupyter Notebook / JupyterLab をインストールする</li>
+</ol>
+<pre><code>pip install --upgrade pip
+pip install notebook jupyterlab
+</code></pre>
+<ol start="4">
+<li>起動する（ブラウザが自動で立ち上がります）</li>
+</ol>
+<pre><code>jupyter notebook
+</code></pre>
+<p>※ 有効化せずに <code>.\.venv\Scripts\jupyter.exe notebook</code>（JupyterLab の場合は <code>jupyter lab</code>）として直接起動することもできます。</p>
 </div>
 </div>
 </div>
