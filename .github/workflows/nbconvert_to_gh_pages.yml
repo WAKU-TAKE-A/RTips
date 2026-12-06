@@ -47,7 +47,7 @@ jobs:
           # ファイル名に空白があっても安全に動くように -print0 / xargs -0 を使用
           find . -type f -name "*.ipynb" -not -path "./.git/*" -print0 \
             | xargs -0 -I {} bash -c 'echo "Converting: {}"; jupyter nbconvert --to html --output-dir output_html "{}"'
-          cp -v *.jpg *.png *.csv *.bat output_html/ 2>/dev/null || true
+          cp -v *.jpg *.png *.csv output_html/ 2>/dev/null || true
           echo "Converted files in output_html:"
           ls -la output_html || true
 
