@@ -16,5 +16,3 @@
     * [パッケージを読み込めないエラーについて](https://github.com/WAKU-TAKE-A/RTips/blob/master/Error_occurred_in_library_function.ipynb)
 ----
 [ホームへ](https://waku-take-a.github.io/index.html) 
-
-<(_ _)>
