@@ -7816,7 +7816,7 @@ a.anchor-link {
 <p>「<code>library(***)</code>」を実行した時、Rのコンソールでは以下のように正常に読み込まれるのに対して、</p>
 <p><img alt="Error_occurred_in_library_function_00.jpg" src="Error_occurred_in_library_function_00.jpg"/></p>
 <p>Jupyter Notebook（以下Notebook）ではエラーになる場合があります。</p>
-<p>※ 本記事はかつて WinPython 環境で発生した事例の記録です。この問題は、Python 公式版＋<code>venv</code> の構成では発生していませんが、<code>venv</code> を使う構成であれば WinPython でも同様にうまくいきます。発生しなくなった理由が <code>venv</code> によるものか、バージョンの違いによるものかは不明です。R のライブラリ参照先を <code>.libPaths()</code> で確認する考え方は現行環境でも役立ちます。</p>
+<p>※ 本記事はかつて WinPython 環境で発生した事例の記録です。この問題は、Python 公式版＋<code>venv</code> の構成では発生していませんが、<code>venv</code> を使う構成であれば WinPython でも同様にうまくいきます。発生しなくなった理由が <code>venv</code> によるものか、バージョンの違いによるものかは不明です。実際、R 4.6.2 の環境では、Notebook 上でも R_LIBS_USER が R コンソールと同じ場所を指すようになっていました（R 本体と IRkernel のどちらの変更によるものかは不明です）。R のライブラリ参照先を <code>.libPaths()</code> で確認する考え方は現行環境でも役立ちます。</p>
 </div>
 </div>
 </div>
