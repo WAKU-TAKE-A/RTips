@@ -7985,7 +7985,7 @@ Traceback:
 <li><em><strong>インストールする際は、Rを管理者権限で起動すること</strong></em></li>
 <li><em><strong>異なるバージョンのRに対しては、「<code>.Renviron</code>」を変更すること</strong></em></li>
 </ul>
-<p>※ 現在の標準的な運用では、パッケージはユーザーライブラリにインストールし、認識されているかを<code>.libPaths()</code>で確認します。上記は私の環境（WinPython）での対処法ですので、通常のR環境の方は、まず<code>.libPaths()</code>の確認をおすすめします。</p>
+<p>※ 現在の標準的な運用では、パッケージはユーザーライブラリにインストールし、認識されているかを<code>.libPaths()</code>で確認します。なお、ユーザーライブラリ（<code>AppData\Local\R\win-library</code>）は R をアンインストールしても削除されずに残ります。R のバージョンアップを繰り返すと古いバージョン用のフォルダが残り続けるので、そちらの方が問題になるかもしれません。上記は私の環境（WinPython）での対処法ですので、通常のR環境の方は、まず<code>.libPaths()</code>の確認をおすすめします。</p>
 </div>
 </div>
 </div>
