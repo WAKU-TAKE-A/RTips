@@ -7816,7 +7816,7 @@ a.anchor-link {
 <p>「<code>library(***)</code>」を実行した時、Rのコンソールでは以下のように正常に読み込まれるのに対して、</p>
 <p><img alt="Error_occurred_in_library_function_00.jpg" src="Error_occurred_in_library_function_00.jpg"/></p>
 <p>Jupyter Notebook（以下Notebook）ではエラーになる場合があります。</p>
-<p>※ 本記事はかつて WinPython 環境で発生した事例の記録です。この問題は、Python 公式版＋<code>venv</code> の構成では発生していませんが、<code>venv</code> を使う構成であれば WinPython でも同様にうまくいきます。発生しなくなった理由が <code>venv</code> によるものか、バージョンの違いによるものかは不明です。実際、R 4.6.2 の環境では、Notebook 上でも R_LIBS_USER が R コンソールと同じ場所を指すようになっていました（R 本体と IRkernel のどちらの変更によるものかは不明です）。R のライブラリ参照先を <code>.libPaths()</code> で確認する考え方は現行環境でも役立ちます。</p>
+<p>※ 本記事は、RコンソールとNotebookでパッケージのインストール先（<code>R_LIBS_USER</code>）が食い違っていた事例の記録です。現在は両者が一致する環境も多いですが、不整合が起きたときの切り分けと対処法として残します。</p>
 </div>
 </div>
 </div>
@@ -7868,7 +7868,7 @@ Traceback:
 <p>のどちらかだと思います。</p>
 <p>2は、<code>Sys.getenv("R_LIBS_USER")</code>で確認することができます。私の環境のRのコンソールにおいては、</p>
 <p><img alt="Error_occurred_in_library_function_01.jpg" src="Error_occurred_in_library_function_01.jpg"/></p>
-<p>これに対して、Notebookでは、以下のようになりました。（※以下は執筆当時の環境 R 3.4 での出力例です）</p>
+<p>これに対して、Notebookでは、以下のようになりました。（※以下は執筆当時の環境での出力例です）</p>
 </div>
 </div>
 </div>
@@ -7972,7 +7972,7 @@ Traceback:
 <li>無い場合は、以下を参考に新規に作成してください。</li>
 <li>有る場合は、以下を追記してください。</li>
 </ol>
-<p>「<code>.Renviron</code>」（<code>*.*.*</code>にはバージョン名を入れてください。本例においては、<code>4.6.2</code>）</p>
+<p>「<code>.Renviron</code>」（<code>*.*.*</code>にはバージョン名を入れてください）</p>
 <hr/>
 <pre><code>R_LIBS_USER = "C:/Program Files/R/R-*.*.*/library"
 </code></pre>
@@ -7985,7 +7985,6 @@ Traceback:
 <li><em><strong>インストールする際は、Rを管理者権限で起動すること</strong></em></li>
 <li><em><strong>異なるバージョンのRに対しては、「<code>.Renviron</code>」を変更すること</strong></em></li>
 </ul>
-<p>※ 現在の標準的な運用では、パッケージはユーザーライブラリにインストールし、認識されているかを<code>.libPaths()</code>で確認します。なお、ユーザーライブラリ（<code>AppData\Local\R\win-library</code>）は R をアンインストールしても削除されずに残ります。R のバージョンアップを繰り返すと古いバージョン用のフォルダが残り続けるので、そちらの方が問題になるかもしれません。上記は私の環境（WinPython）での対処法ですので、通常のR環境の方は、まず<code>.libPaths()</code>の確認をおすすめします。</p>
 </div>
 </div>
 </div>
