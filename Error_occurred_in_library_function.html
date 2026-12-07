@@ -7942,8 +7942,7 @@ Traceback:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><code>win-library</code>（ユーザーライブラリ）にあるパッケージは、Notebookで認識できないようです。</p>
-<p>Notebookの環境変数をRと同様にすれば良いかと思いましたが、<code>Sys.setenv()</code>で、<code>"R_USER"</code>や<code>"R_LIBS_USER"</code>を変更してもうまくいきませんでした。</p>
+<p>Notebookでは、<code>R_LIBS_USER</code>がRコンソールとは異なる場所を指していました。そのため、ユーザーライブラリにあるパッケージがNotebookから読み込めませんでした。</p>
 <p>私は、以下のように対処しました。</p>
 </div>
 </div>
